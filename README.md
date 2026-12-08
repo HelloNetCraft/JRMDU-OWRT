@@ -163,18 +163,32 @@ Full expected outputs are documented in [docs/VERIFICATION.md](docs/VERIFICATION
 | [docs/RECOVERY.md](docs/RECOVERY.md) | UART RAM-boot recovery, fixing broken UBI configs, and Bank-1 fallback |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common serial, `ubiformat`, `scp`, switch VLAN, and SSH fixes |
 | [docs/BUILD.md](docs/BUILD.md) | Developer build reproduction, OpenWrt commit, patches, and drivers |
+| [docs/SOURCES.md](docs/SOURCES.md) | Detailed upstream sources, file-level attribution, and licenses |
 | [hardware/README.md](hardware/README.md) | Hardware chips, RJ45 port mapping, and Reverse-PoE / PSE safety rules |
 | [tools/README.md](tools/README.md) | Host UART loader, NAND flasher, `bootcfg`, and Windows helpers |
 
 ---
 
-## Credits & References
-
-- **JRDU4311 Hardware Research & PCB Photographs:** [`rathneshh/jio-rmdu-switch-conversion`](https://github.com/rathneshh/jio-rmdu-switch-conversion)
-- **RTL8197F OpenWrt `6.18` Base Target:** [`Elengal/openwrt-rx23302`](https://github.com/Elengal/openwrt-rx23302)
-- **Additional RTL8197F Development Reference:** [`rastral-null/openwrt-ts7022`](https://github.com/rastral-null/openwrt-ts7022)
-- **Upstream Base:** [OpenWrt](https://openwrt.org/) (`82e2e4f492d58b5b6afaf5b55d8286c58da9c224`)
-
 ## License
 
-OpenWrt target patches, Linux drivers, and device utilities are licensed under **GPL-2.0-only** ([LICENSE](LICENSE)).
+OpenWrt target patches, Linux kernel drivers, and JRDU4311 utilities in this repository are licensed under **GPL-2.0-only** ([LICENSE](LICENSE)). Modified upstream and third-party files retain their original copyright notices and SPDX license headers; see [docs/SOURCES.md](docs/SOURCES.md) for full details.
+
+---
+
+## Contributors, Credits & Acknowledgements
+
+This project builds upon the work, research, and contributions of developers in the OpenWrt and Realtek RTL8197F communities. We gratefully acknowledge the following projects and their developers for sharing their knowledge, research, and technical work:
+
+- **JRDU4311 Hardware Research & PCB Photography — [`rathneshh/jio-rmdu-switch-conversion`](https://github.com/rathneshh/jio-rmdu-switch-conversion)** (*rathneshh* / *junkmahn*): Credited for JRDU4311 reverse engineering, `38400 8N1` UART header (`JC1`) discovery, stock `VLAN 960` / port-isolation analysis, Reverse-PoE and Port 8 PSE safety findings, and the original reference hardware/UART/port photographs preserved in [`hardware/`](hardware/) and used to create our annotated guides.
+
+- **RTL8197F Linux 6.18 OpenWrt Target — [`Elengal/openwrt-rx23302`](https://github.com/Elengal/openwrt-rx23302)** (*Elengal*, GPL-2.0): Provided the foundational RTL8197F OpenWrt (`Linux 6.18`, commit `82e2e4f4`) target architecture, pinned build methodology, SoC DTSI definitions, `rtl819x_eth` Ethernet driver, `rtl8367b`/`rtl8366_smi` switch drivers, `tools/cvimg`, `feeds-patches`, and core OpenWrt build fixes—reused and extended in `JRMDU-OWRT` with our JRDU4311 SPI-NAND driver, `RTL8370B` `EXT1` support, Bank-2 dual-boot DTS, and flashing utilities.
+
+- **TS-7022 RTL8197F OpenWrt Development — [`rastral-null/openwrt-ts7022`](https://github.com/rastral-null/openwrt-ts7022)** (*rastral-null*, GPL-2.0): Acknowledged for RTL8197F OpenWrt `6.18` fork work, reusable build-system conventions, and transparent source/provenance documentation practices (`docs/sources.md`) that helped guide our documentation structure.
+
+- **ipTIME A2004MU Linux 6.18 OpenWrt Port — [`Putpocket/iptime-a2004mu-openwrt`](https://github.com/Putpocket/iptime-a2004mu-openwrt)** (*Putpocket*, GPL-2.0): Acknowledged for independent Linux `6.18` RTL8197F platform and switch/driver research and 64 MiB stability insights that helped inform community RTL8197F development on OpenWrt `6.18`.
+
+- **RMDU-4301/4311 Reverse-PoE & Telemetry Research — [`dc-voltage/RMDU-4301-8Port-Reverse-PoE-Managed-Switch-Unlock`](https://github.com/dc-voltage/RMDU-4301-8Port-Reverse-PoE-Managed-Switch-Unlock)** (*dc-voltage / DC-Voltage Network*, MIT): Acknowledged for public documentation on Realtek `RTL8197FS`/RMDU `38400 8N1` serial parameters, TI MSP430 (`/proc/comtrend/`) Reverse-PoE telemetry (`P0_mV`–`P6_mV`), and switch/router operation modes.
+
+- **Upstream OpenWrt, Linux Kernel & Driver Authors:** Thanks to the [OpenWrt Project](https://openwrt.org/) (`82e2e4f4`), the OpenWrt `packages` and `luci` feeds, the Linux `6.18` kernel community, and upstream RTL819x/RTL8367 contributors whose copyright headers are preserved in [`source/`](source/) (including Gabor Juhos, Weijie Gao, Gaspare Bruno, `choryuidentify/openwrt-rtl8197f`, `ADCDS/openwrt-dlink-dir842-r1`, and Realtek GPL releases).
+
+For file-by-file provenance, modified vs. original code distinctions, and license details, see **[docs/SOURCES.md](docs/SOURCES.md)**.

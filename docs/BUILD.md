@@ -18,6 +18,8 @@ Extracted directly from `source/device-config/` (`version.buildinfo`, `feeds.bui
 | **Target / Subtarget / Profile** | `rtl819x` / `rtl8197f` / `DEVICE_comtrend_jrdu4311-bank2` |
 | **Architecture / Toolchain** | `mipsel_24kc`, `GCC 14.4.0`, `musl 1.2.6`, `apk-mbedtls 3.0.5` |
 
+For complete file-by-file origin, modified vs. original code attribution, and licenses, see [SOURCES.md](SOURCES.md).
+
 ## 2. Architecture & JRDU4311 Modifications
 
 The `rtl819x` subtarget structure builds on [`Elengal/openwrt-rx23302`](https://github.com/Elengal/openwrt-rx23302), adapted and extended specifically for the **Comtrend JRDU4311** SPI NAND + RTL8370B hardware:

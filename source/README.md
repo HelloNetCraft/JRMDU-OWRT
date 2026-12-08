@@ -7,7 +7,7 @@ This directory preserves the exact configuration, Device Tree sources, patches, 
 - [`patches/target-rtl819x/`](patches/target-rtl819x/) — JRDU4311 target patches, `spi-rtl819x-snafc.c`, `rtl819x_eth.c`, `rtl8367b.c`, `jrdu4311-image.py`, `rtl8197f.mk`, and `base-files/`.
 - [`patches/feeds-patches/`](patches/feeds-patches/) — Feed patches carried from the `rtl819x` reference tree.
 
-For step-by-step build instructions, see [docs/BUILD.md](../docs/BUILD.md).
+For step-by-step build instructions, see [docs/BUILD.md](../docs/BUILD.md). For full component provenance and copyright attribution, see [docs/SOURCES.md](../docs/SOURCES.md).
 
 > [!NOTE]
 > Unrelated Realtek Wi-Fi driver blobs (`rtl8192fe`) from the upstream `rx23302` template are excluded here because the JRDU4311 has no wireless radio hardware.
