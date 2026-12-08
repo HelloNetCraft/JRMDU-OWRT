@@ -1,0 +1,23 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+
+boot() {
+	[ -x /usr/sbin/jrdu4311-bootcfg ] || return 0
+	grep -q '"CFG"' /proc/mtd || return 0
+	# Only reset bootcnt when running permanently with mounted UBIFS /overlay
+	mount | grep -q 'on /overlay type ubifs' || return 0
+
+	local bank cnt
+	bank=$(/usr/sbin/jrdu4311-bootcfg get_bank 2>/dev/null) || return 0
+	cnt=$(/usr/sbin/jrdu4311-bootcfg get_cnt 2>/dev/null) || return 0
+	[ "$bank" = "1" ] && [ "${cnt:-0}" != "0" ] || return 0
+
+	local loaded=0
+	if ! lsmod | grep -q '^mtd_rw '; then
+		insmod mtd-rw i_want_a_brick=1 2>/dev/null && loaded=1
+	fi
+	/usr/sbin/jrdu4311-bootcfg set_cnt 0 >/dev/null 2>&1 && \
+		logger -t jrdu4311-bootcfg "Reset Stage-2 bootcnt ($cnt -> 0) on clean Bank-2 boot"
+	[ "$loaded" = "1" ] && rmmod mtd-rw 2>/dev/null || true
+}

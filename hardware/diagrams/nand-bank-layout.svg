@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <rect width="960" height="460" fill="#0f172a"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">JRDU4311 128 MiB SPI NAND Partition Layout (Winbond W25N01GV, Bank-2 Dual-Boot)</text>
+  <text x="28" y="62" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13">2048 B Page | 64 B OOB | 128 KiB Eraseblock | Bank 1 Preserved Read-Only | OpenWrt Installed in Bank 2 (mtd6, mtd7, mtd8)</text>
+
+  <!-- Bank 1 Preserved -->
+  <rect x="28" y="88" width="290" height="310" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+  <text x="44" y="114" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Bank 1 — Stock Preserved (Read-Only)</text>
+  <rect x="44" y="130" width="258" height="48" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="54" y="150" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd0: boot (5 MiB)</text>
+  <text x="54" y="168" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x0000000 - 0x0500000 [RO]</text>
+  <rect x="44" y="186" width="258" height="48" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="54" y="206" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd1: setting (3 MiB)</text>
+  <text x="54" y="224" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x0500000 - 0x0800000 [RO]</text>
+  <rect x="44" y="242" width="258" height="58" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="54" y="264" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd2: linux_stock (6 MiB)</text>
+  <text x="54" y="284" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x0800000 - 0x0e00000 [RO]</text>
+  <rect x="44" y="308" width="258" height="72" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="54" y="330" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd3: rootfs_stock (26 MiB)</text>
+  <text x="54" y="350" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x0e00000 - 0x2800000 [RO]</text>
+  <text x="54" y="368" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Fallback if bootbank=0</text>
+
+  <!-- Bank 2 OpenWrt -->
+  <rect x="336" y="88" width="310" height="310" rx="10" fill="#0f291e" stroke="#4ade80" stroke-width="3"/>
+  <text x="352" y="114" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Bank 2 — OpenWrt 6.18.41 (Active)</text>
+  <rect x="352" y="130" width="278" height="42" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="362" y="148" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd4: boot2 (5 MiB) [RO]</text>
+  <text x="362" y="164" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x2800000 - 0x2d00000</text>
+  <rect x="352" y="178" width="278" height="42" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="362" y="196" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd5: setting2 (3 MiB) [RO]</text>
+  <text x="362" y="212" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x2d00000 - 0x3000000</text>
+  <rect x="352" y="226" width="278" height="50" rx="6" fill="#14532d" stroke="#4ade80"/>
+  <text x="362" y="247" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd6: kernel (6 MiB) [RW]</text>
+  <text x="362" y="265" fill="#bbf7d0" font-family="Consolas, monospace" font-size="11">0x3000000 - 0x3600000 (cr6c)</text>
+  <rect x="352" y="282" width="278" height="50" rx="6" fill="#14532d" stroke="#4ade80"/>
+  <text x="362" y="303" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd7: rootfs (6 MiB) [RW]</text>
+  <text x="362" y="321" fill="#bbf7d0" font-family="Consolas, monospace" font-size="11">0x3600000 - 0x3c00000 (SquashFS)</text>
+  <rect x="352" y="338" width="278" height="48" rx="6" fill="#064e3b" stroke="#34d399"/>
+  <text x="362" y="358" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd8: ubi (20 MiB) [RW]</text>
+  <text x="362" y="376" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">0x3c00000 - 0x5000000 (UBIFS overlay)</text>
+
+  <!-- Metadata / Vendor Tail -->
+  <rect x="664" y="88" width="268" height="310" rx="10" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+  <text x="680" y="114" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Vendor Config &amp; Boot Metadata</text>
+  <rect x="680" y="130" width="236" height="48" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="690" y="150" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd9: stock_data (8 MiB)</text>
+  <text x="690" y="168" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x5000000 - 0x5800000 [RO]</text>
+  <rect x="680" y="186" width="236" height="68" rx="6" fill="#422006" stroke="#facc15"/>
+  <text x="690" y="206" fill="#fef08a" font-family="Consolas, monospace" font-size="12">mtd10: CFG (1 MiB) [hwbt]</text>
+  <text x="690" y="224" fill="#fde047" font-family="Consolas, monospace" font-size="11">0x5800000 - 0x5900000</text>
+  <text x="690" y="242" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="11">bootbank=1 (Bank 2), bootcnt=0</text>
+  <rect x="680" y="262" width="236" height="48" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="690" y="282" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd11: fw-backup (16 MiB)</text>
+  <text x="690" y="300" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x5900000 - 0x6900000 [RO]</text>
+  <rect x="680" y="318" width="236" height="62" rx="6" fill="#334155" stroke="#64748b"/>
+  <text x="690" y="338" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">mtd12: MP_DATA + RBA tail</text>
+  <text x="690" y="356" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0x6900000 - 0x8000000 [RO]</text>
+  <text x="690" y="372" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">RBA=51 reserved NAND blocks</text>
+
+  <text x="28" y="430" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Note: CFG (mtd10) is protected Read-Only in DTS and only unlocked briefly with mtd-rw when bootbank or bootcnt needs updating.</text>
+</svg>

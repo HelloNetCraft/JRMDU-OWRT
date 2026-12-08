@@ -1,0 +1,45 @@
+--- a/drivers/spi/Kconfig	
++++ b/drivers/spi/Kconfig	
+@@ -527,6 +527,11 @@
+ config SPI_PXA2XX_PCI
+ 	def_tristate SPI_PXA2XX && PCI && COMMON_CLK
+ 
++config SPI_REALTEK
++	tristate "Realtek RTL819x SPI controller driver"
++	help
++	  This selects a driver for Realtek RTL8196E and RTL8197D SoC
++ 
+ config SPI_ROCKCHIP
+ 	tristate "Rockchip SPI controller driver"
+ 	help
+@@ -1040,6 +1040,17 @@
+ 	help
+ 	  SPI driver for SuperH HSPI blocks.
+ 
++config SPI_SHEIPA
++	tristate "Sheipa SPI controller"
++	help
++	  SPI driver for Sheipa Controller
++
++config SPI_RTL819X_SNAFC
++	tristate "Realtek RTL819x SPI NAND Flash Controller (SNAFC)"
++	depends on SPI_MEM
++	help
++	  SPI-MEM controller driver for Realtek RTL8197F SPI NAND flash.
++
+ config SPI_SIFIVE
+ 	tristate "SiFive SPI controller"
+ 	depends on HAS_IOMEM
+--- a/drivers/spi/Makefile
++++ b/drivers/spi/Makefile	
+@@ -109,6 +109,10 @@
+ obj-$(CONFIG_SPI_XTENSA_XTFPGA)		+= spi-xtensa-xtfpga.o
+ obj-$(CONFIG_SPI_ZYNQMP_GQSPI)		+= spi-zynqmp-gqspi.o
+ 
++obj-$(CONFIG_SPI_REALTEK)			+= spi-realtek.o
++obj-$(CONFIG_SPI_SHEIPA)			+= spi-sheipa.o
++obj-$(CONFIG_SPI_RTL819X_SNAFC)		+= spi-rtl819x-snafc.o
++
+ # SPI slave protocol handlers
+ obj-$(CONFIG_SPI_SLAVE_TIME)		+= spi-slave-time.o
+ obj-$(CONFIG_SPI_SLAVE_SYSTEM_CONTROL)	+= spi-slave-system-control.o

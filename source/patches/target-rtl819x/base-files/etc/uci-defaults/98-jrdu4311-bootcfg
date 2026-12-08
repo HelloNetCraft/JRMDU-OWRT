@@ -1,0 +1,3 @@
+#!/bin/sh
+/etc/init.d/jrdu4311-bootcfg enable
+exit 0

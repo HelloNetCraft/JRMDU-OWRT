@@ -1,0 +1,175 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Comtrend / Jio JRDU4311 RMDU (8-Port Reverse-PoE Managed Switch)
+ *
+ * Verified on live hardware (firmware JRDU4311_R1.0.25):
+ *   SoC:     Realtek RTL8197F (MIPS 24Kc V8.5, 666.41 BogoMIPS, little-endian)
+ *   RAM:     64 MiB DDR2 (0x00000000 - 0x03ffffff)
+ *   Flash:   128 MiB SPI NAND (2048 B page, 128 KiB eraseblock, 64 B OOB, RBA=51)
+ *            Controller at 0x1801a400 (SNAFC)
+ *   Switch:  Realtek RTL8370B 8-Port Gigabit + EXT1 RGMII (port 17 in vendor SDK)
+ *   PoE MCU: Texas Instruments MSP430 (0xBB82, fw v4.6) via bit-banged I2C
+ *   UART:    ttyS0 @ 0x18147000, 38400 8N1
+ */
+
+/dts-v1/;
+
+#include "RTL8197F.dtsi"
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+/ {
+	compatible = "comtrend,jrdu4311", "realtek,rtl8197f-soc";
+	model = "Comtrend JRDU4311 (Jio RMDU)";
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x4000000>;
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,38400";
+	};
+
+	/*
+	 * External RTL8370B/RTL8367D switch over bit-banged SMI.
+	 * Stock RTL83XX_init selects chipType=1/4 and maps EXT_PORT1=17
+	 * (physical port 9 on 10-port RTL8370B). Bootloader initializes
+	 * EXT1 RGMII, so reset-gpios is omitted to keep it intact.
+	 */
+	switch0: switch {
+		compatible = "realtek,rtl8367b";
+		sck-gpios = <&gpio1 24 GPIO_ACTIVE_HIGH>;	/* Port H0 (GPIO 56) */
+		sda-gpios = <&gpio1 23 GPIO_ACTIVE_HIGH>;	/* Port G7 (GPIO 55) */
+		reset-gpios = <&gpio1 26 GPIO_ACTIVE_LOW>,
+			      <&gpio1 29 GPIO_ACTIVE_LOW>;	/* Port H2 / H5 active-low reset */
+		realtek,num-ports = <10>;
+		realtek,cpu-port = <9>;
+		realtek,extif = <7 0 5 1 1 1 1 1 1 2>;
+		status = "okay";
+	};
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&ethernet {
+	status = "okay";
+};
+
+/ {
+	spi_nand: spi-nand@1801a400 {
+		compatible = "realtek,rtl819x-snafc";
+		reg = <0x1801a400 0x100>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		status = "okay";
+
+		flash@0 {
+			compatible = "spi-nand";
+			reg = <0>;
+			spi-max-frequency = <40000000>;
+			spi-rx-bus-width = <1>;
+			spi-tx-bus-width = <1>;
+			nand-ecc-mode = "on-die";
+
+			/*
+			 * Exact 128 MiB SPI NAND partition layout from /proc/mtd:
+			 * mtd0..mtd11 (102 MiB allocated, remainder reserved for RBA=51).
+			 *
+			 * Bank 1 rootfs (26 MiB) is split cleanly into:
+			 *   - rootfs      (6 MiB,  0x0e00000..0x1400000)
+			 *   - rootfs_data (20 MiB, 0x1400000..0x2800000)
+			 * Keeping rootfs_data in a separate partition prevents JFFS2
+			 * writes from corrupting the 2-byte Realtek bootloader checksum
+			 * placed immediately after the SquashFS body in rootfs.
+			 */
+			partitions {
+				compatible = "fixed-partitions";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				partition@0 {
+					label = "boot";
+					reg = <0x0000000 0x0500000>;
+					read-only;
+				};
+
+				partition@500000 {
+					label = "setting";
+					reg = <0x0500000 0x0300000>;
+					read-only;
+				};
+
+				partition@800000 {
+					label = "kernel";
+					reg = <0x0800000 0x0600000>;
+				};
+
+				partition@e00000 {
+					label = "rootfs";
+					reg = <0x0e00000 0x0600000>;
+				};
+
+				partition@1400000 {
+					label = "rootfs_data";
+					reg = <0x1400000 0x1400000>;
+				};
+
+				partition@2800000 {
+					label = "boot2";
+					reg = <0x2800000 0x0500000>;
+					read-only;
+				};
+
+				partition@2d00000 {
+					label = "setting2";
+					reg = <0x2d00000 0x0300000>;
+					read-only;
+				};
+
+				partition@3000000 {
+					label = "linux2";
+					reg = <0x3000000 0x0600000>;
+					read-only;
+				};
+
+				partition@3600000 {
+					label = "rootfs2";
+					reg = <0x3600000 0x1a00000>;
+					read-only;
+				};
+
+				partition@5000000 {
+					label = "data";
+					reg = <0x5000000 0x0800000>;
+					read-only;
+				};
+
+				partition@5800000 {
+					label = "CFG";
+					reg = <0x5800000 0x0100000>;
+					read-only;
+				};
+
+				partition@5900000 {
+					label = "fw-backup";
+					reg = <0x5900000 0x1000000>;
+					read-only;
+				};
+
+				partition@6900000 {
+					label = "MP_DATA";
+					reg = <0x6900000 0x0100000>;
+					read-only;
+				};
+			};
+		};
+	};
+};

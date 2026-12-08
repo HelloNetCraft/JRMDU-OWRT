@@ -1,0 +1,73 @@
+{
+  "device": "Comtrend / Jio JRDU4311 RMDU",
+  "target_profile": "rtl819x/rtl8197f / comtrend_jrdu4311-bank2",
+  "openwrt_commit": "82e2e4f492d58b5b6afaf5b55d8286c58da9c224",
+  "kernel_version": "6.18.41",
+  "files": [
+    {
+      "filename": "openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-initramfs-kernel.bin",
+      "path": "firmware/downloads/openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-initramfs-kernel.bin",
+      "size_bytes": 4918466,
+      "sha256": "ff8ad53db585f74eb3775ca3dadeca5ad8d75543404c8dca7811b00b02c598bc",
+      "firmware_version": "OpenWrt SNAPSHOT r0-82e2e4f",
+      "kernel_version": "6.18.41",
+      "target": "rtl819x/rtl8197f",
+      "profile": "comtrend_jrdu4311-bank2",
+      "purpose": "Temporary RAM-bootable OpenWrt image loaded via UART fast-loader before permanent Bank-2 flashing; also used for recovery.",
+      "installation_method": "UART RAM-boot (tools/uart/ramboot_jrdu4311.py)",
+      "verification_status": "Tested and verified on hardware"
+    },
+    {
+      "filename": "openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-kernel.bin",
+      "path": "firmware/downloads/openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-kernel.bin",
+      "size_bytes": 2192898,
+      "sha256": "4e6f9a7ee19d615a456da9ca28b612f6bc6f33e21548749d49db68c0300c8152",
+      "firmware_version": "OpenWrt SNAPSHOT r0-82e2e4f",
+      "kernel_version": "6.18.41",
+      "target": "rtl819x/rtl8197f",
+      "profile": "comtrend_jrdu4311-bank2",
+      "purpose": "OpenWrt 6.18.41 kernel image with Realtek cr6c header and checksum for Bank 2 (/dev/mtd6, 0x3000000).",
+      "installation_method": "jrdu4311-nandwrite write /dev/mtd6 0x0 <file>",
+      "verification_status": "Tested and verified on hardware"
+    },
+    {
+      "filename": "openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-rootfs.bin",
+      "path": "firmware/downloads/openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-rootfs.bin",
+      "size_bytes": 2867202,
+      "sha256": "5aeeeba5eb844504a4e638ca6fda8d1a9ab387c0802b5a8c923283a24cc14a91",
+      "firmware_version": "OpenWrt SNAPSHOT r0-82e2e4f",
+      "kernel_version": "6.18.41",
+      "target": "rtl819x/rtl8197f",
+      "profile": "comtrend_jrdu4311-bank2",
+      "purpose": "OpenWrt SquashFS root filesystem + LuCI web UI with Realtek checksum trailer for Bank 2 (/dev/mtd7, 0x3600000).",
+      "installation_method": "jrdu4311-nandwrite write /dev/mtd7 0x0 <file>",
+      "verification_status": "Tested and verified on hardware"
+    },
+    {
+      "filename": "openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-ubi.bin",
+      "path": "firmware/downloads/openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2-squashfs-ubi.bin",
+      "size_bytes": 1966080,
+      "sha256": "948d569bdf04b25e3c6f655446f8dd1f4156e28323c028298b18f7c7ee2ed864",
+      "firmware_version": "OpenWrt SNAPSHOT r0-82e2e4f",
+      "kernel_version": "6.18.41",
+      "target": "rtl819x/rtl8197f",
+      "profile": "comtrend_jrdu4311-bank2",
+      "purpose": "Initial UBIFS rootfs_data volume image formatted across Bank 2 UBI partition (/dev/mtd8, 0x3c00000).",
+      "installation_method": "ubiformat /dev/mtd8 -y -f <file>",
+      "verification_status": "Tested and verified on hardware"
+    },
+    {
+      "filename": "openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2.manifest",
+      "path": "firmware/downloads/openwrt-rtl819x-rtl8197f-comtrend_jrdu4311-bank2.manifest",
+      "size_bytes": 3463,
+      "sha256": "3eb9181c7ccf6cfc0860dcc83d826a413d449410c981dc5f64dc08aa59349f9c",
+      "firmware_version": "OpenWrt SNAPSHOT r0-82e2e4f",
+      "kernel_version": "6.18.41",
+      "target": "rtl819x/rtl8197f",
+      "profile": "comtrend_jrdu4311-bank2",
+      "purpose": "Complete list of installed OpenWrt packages and versions included in the Bank-2 firmware build.",
+      "installation_method": "Reference / verification manifest",
+      "verification_status": "Verified build output"
+    }
+  ]
+}

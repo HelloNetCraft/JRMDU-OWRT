@@ -1,0 +1,37 @@
+# Ignore personal credentials, SSH keys, and host network configs
+*.key
+*.pem
+*.ppk
+id_rsa*
+id_ed25519*
+authorized_keys
+known_hosts
+
+# Ignore raw device backups, EEPROM/flash dumps, and factory calibration data
+backups/
+*.bin.orig
+hw.bin*
+flash_all*.txt
+config.dat
+defconfig.dat
+mtd*.bin
+*.tar.gz
+
+# Ignore personal logs, serial captures, and MAC/serial dumps
+*.log
+uart-logs/
+execution.log
+ssh_setup.log
+*_backup*
+
+# Ignore OpenWrt build caches, toolchains, and temporary scratch directories
+build_dir/
+staging_dir/
+dl/
+tmp/
+logs/
+.config.old
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
