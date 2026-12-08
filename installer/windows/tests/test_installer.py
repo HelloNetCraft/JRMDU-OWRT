@@ -380,14 +380,16 @@ class TestJRDU4311Installer(unittest.TestCase):
         self.assertIn("install.ps1", bat)
         self.assertIn(rt["python_embed"]["sha256"], lock)
         self.assertIn(rt["pyserial"]["sha256"], lock)
-        # Verify PowerShell fails gracefully when portable runtime & internet are missing (Scenario 2/3)
-        ps_err = subprocess.run(
-            ["powershell.exe", "-NoProfile", "-Command",
-             f"[System.Management.Automation.Language.Parser]::ParseFile('{(WIN_ROOT / 'install.ps1')}', [ref]$null, [ref]$null) | Out-Null"],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(ps_err.returncode, 0)
+        ps_bin = shutil.which("powershell.exe") or shutil.which("pwsh")
+        if ps_bin:
+            ps1_path = str(WIN_ROOT / "install.ps1").replace("'", "''")
+            ps_cmd = (
+                f"$errs=$null; [void][System.Management.Automation.Language.Parser]::"
+                f"ParseFile('{ps1_path}', [ref]$null, [ref]$errs); "
+                f"if ($errs -and $errs.Count -gt 0) {{ exit 1 }}"
+            )
+            ps_err = subprocess.run([ps_bin, "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True)
+            self.assertEqual(ps_err.returncode, 0, ps_err.stderr)
 
     # Scenario 4: Missing firmware auto-downloaded & verified
     def test_04_missing_firmware_auto_download(self) -> None:
