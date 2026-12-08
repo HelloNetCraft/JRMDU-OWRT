@@ -1,0 +1,17 @@
+# Pinned host runtime dependencies for JRDU4311 Windows Installer
+# Verified hashes against official python.org, PyPI, and PowerShell/Win32-OpenSSH releases.
+
+python-embed-amd64==3.12.8 \
+    --url https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip \
+    --sha256 8d3f33be9eb810f23c102f08475af2854e50484b8e4e06275e937be61ce3d2fb
+
+pyserial==3.5 \
+    --wheel pyserial-3.5-py2.py3-none-any.whl \
+    --url https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl \
+    --sha256 c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0
+
+# Optional fallback only if built-in Windows OpenSSH (System32\OpenSSH) is absent:
+win32-openssh==10.4.0.0p1-Preview \
+    --archive OpenSSH-Win64.zip \
+    --url https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win64.zip \
+    --sha256 b67ff8becd203502190ec42ac7787c24c2cd3325ed7700485fe7a1c83d2a7957

@@ -35,3 +35,12 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Ignore downloaded/staged binary payloads inside Windows installer source tree
+installer/windows/runtime/portable-python/
+installer/windows/vendor/pyserial/
+installer/windows/vendor/openssh/
+installer/windows/firmware/downloads/
+installer/windows/logs/
+installer/release/*.zip
+installer/release/*.sha256

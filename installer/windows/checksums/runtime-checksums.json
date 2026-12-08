@@ -1,0 +1,28 @@
+{
+  "python_embed": {
+    "version": "3.12.8",
+    "filename": "python-3.12.8-embed-amd64.zip",
+    "size_bytes": 11094114,
+    "md5": "1e86b04bc7d27c5c06edf8f617e1184a",
+    "sha256": "8d3f33be9eb810f23c102f08475af2854e50484b8e4e06275e937be61ce3d2fb",
+    "url": "https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip"
+  },
+  "pyserial": {
+    "version": "3.5",
+    "filename": "pyserial-3.5-py2.py3-none-any.whl",
+    "size_bytes": 90585,
+    "sha256": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0",
+    "url": "https://files.pythonhosted.org/packages/07/bc/587a445451b253b285629263eb51c2d8e9bcea4fc97826266d186f96f558/pyserial-3.5-py2.py3-none-any.whl"
+  },
+  "win32_openssh": {
+    "version": "10.4.0.0p1-Preview",
+    "filename": "OpenSSH-Win64.zip",
+    "size_bytes": 6021393,
+    "sha256": "b67ff8becd203502190ec42ac7787c24c2cd3325ed7700485fe7a1c83d2a7957",
+    "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win64.zip"
+  },
+  "firmware_mirrors": {
+    "release_base_url": "https://github.com/HelloNetCraft/JRMDU-OWRT/releases/download/v1.0.0",
+    "raw_base_url": "https://raw.githubusercontent.com/HelloNetCraft/JRMDU-OWRT/main/firmware/downloads"
+  }
+}

@@ -24,6 +24,21 @@ Beginner-friendly, hardware-verified installation guide, UART wiring diagrams, f
 
 ---
 
+## Recommended: One-Click Windows Installer
+
+For most users on Windows 10/11 (64-bit), the easiest and safest way to install OpenWrt is the **self-contained Windows installer package**:
+
+1. Download **`JRDU4311-OpenWrt-Installer-Windows.zip`** from **[GitHub Releases](https://github.com/HelloNetCraft/JRMDU-OWRT/releases/latest)**.
+2. Extract the ZIP archive to a local folder.
+3. Connect your **USB-to-TTL serial adapter** to the `JC1` UART header and connect an Ethernet cable from your PC to **Yellow Port 1–7** (never Blue Port 8).
+4. Double-click **`START-HERE.bat`** and follow the guided on-screen instructions (power-cycling only when prompted).
+
+No Python installation, PATH setup, or manual `scp`/`mtd`/`bootcfg` typing is required — the bundle embeds verified portable Python 3.12.8, `pyserial` 3.5, all verified OpenWrt images, SHA-256 verification, safety gates, and `--verify-only` / `--resume` recovery modes.
+
+> See [docs/AUTOMATIC-INSTALLER.md](docs/AUTOMATIC-INSTALLER.md) and [installer/windows/README.md](installer/windows/README.md) for full details, CLI options, and troubleshooting.
+
+---
+
 ## Firmware Downloads
 
 All 4 required binaries from the final verified build (`OpenWrt r0-82e2e4f`, `Linux 6.18.41`, profile `comtrend_jrdu4311-bank2`) are hosted directly in [`firmware/downloads/`](firmware/downloads/) and verified via [`firmware/SHA256SUMS`](firmware/SHA256SUMS):
@@ -39,9 +54,9 @@ See [`firmware/manifest.json`](firmware/manifest.json) and [`firmware/README.md`
 
 ---
 
-## Quick Installation Guide (7 Steps)
+## Manual Installation Overview (Advanced / Linux / CLI)
 
-> For full explanations and plug-and-play switch configuration, see [docs/INSTALLATION.md](docs/INSTALLATION.md).
+> Prefer the automated Windows flow above unless you want full manual control or are flashing from Linux/macOS. For the complete manual walkthrough and plug-and-play switch configuration, see [docs/MANUAL-INSTALLATION.md](docs/MANUAL-INSTALLATION.md) (or [docs/INSTALLATION.md](docs/INSTALLATION.md)).
 
 ### Step 1 — Identify Your Device
 Confirm the bottom label says **JRDU4311** and the open PCB matches the board photo above (`RTL8197F` + `RTL8370MB` + 7 Yellow RJ45 ports + 1 Blue RJ45 port). **Do not use these files on a different board.**
@@ -155,7 +170,10 @@ Full expected outputs are documented in [docs/VERIFICATION.md](docs/VERIFICATION
 
 | Guide | Description |
 | :--- | :--- |
-| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Detailed installation & plug-and-play `192.168.5.1` + DHCP configuration |
+| [docs/AUTOMATIC-INSTALLER.md](docs/AUTOMATIC-INSTALLER.md) | Recommended one-click Windows installer workflow, safety checks, and recovery modes |
+| [docs/MANUAL-INSTALLATION.md](docs/MANUAL-INSTALLATION.md) | Complete step-by-step manual installation & plug-and-play `192.168.5.1` + DHCP configuration |
+| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Legacy/direct link to the manual installation guide |
+| [installer/windows/README.md](installer/windows/README.md) | Windows installer package layout, CLI flags, checksum verification, and build info |
 | [docs/UART-CONNECTION.md](docs/UART-CONNECTION.md) | USB-to-TTL hardware, `JC1` pinout, Windows COM setup, and baud rates |
 | [docs/BOOTLOADER.md](docs/BOOTLOADER.md) | Realtek `SDK3414B-v1.1` bootloader commands & `CFG` dual-bank metadata |
 | [docs/NAND-PARTITIONS.md](docs/NAND-PARTITIONS.md) | 128 MiB Winbond `W25N01GV` partition map, bad blocks, and UBI notes |
