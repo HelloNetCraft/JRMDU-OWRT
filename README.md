@@ -100,6 +100,7 @@ See [`firmware/manifest.json`](firmware/manifest.json) and [`firmware/README.md`
 | :--- | :--- |
 | **[docs/AUTOMATIC-INSTALLER.md](docs/AUTOMATIC-INSTALLER.md)** | **Recommended one-click Windows installer workflow, safety checks, and recovery** |
 | [docs/MANUAL-INSTALLATION.md](docs/MANUAL-INSTALLATION.md) | Full manual CLI installation & plug-and-play `192.168.5.1` configuration |
+| [docs/wan_config_port2.md](docs/wan_config_port2.md) | One-paste shell script to set Physical Port 2 as `wan` and Ports 1, 3–8 as `br-lan` (`192.168.5.1`) |
 | [installer/windows/README.md](installer/windows/README.md) | Windows installer layout, CLI flags, checksums, and ZIP packaging |
 | [docs/UART-CONNECTION.md](docs/UART-CONNECTION.md) | USB-to-TTL hardware, `JC1` pinout photos, COM setup, and baud rates |
 | [docs/BOOTLOADER.md](docs/BOOTLOADER.md) | Realtek `SDK3414B-v1.1` bootloader commands & dual-bank `CFG` layout |
