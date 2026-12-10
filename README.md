@@ -66,6 +66,21 @@ If you prefer manual UART/SSH/NAND flashing or are running on Linux/macOS, see t
 
 ---
 
+## Post-Install Router Setup (Port 2 as WAN, Plug & Play)
+
+After OpenWrt is installed, if you want to use the JRDU4311 as a **plug-and-play NAT router** instead of an all-LAN switch:
+
+| Port / Interface | Role | Details |
+| :--- | :--- | :--- |
+| **Physical Port 2 (Yellow)** | **`wan` / `wan6`** (`eth0.8`, `VLAN 8`) | DHCP client + firewall NAT masquerading (`fid=1`). Safe for upstream modem/router LAN. |
+| **Ports 1, 3–7 (Yellow) & Port 8 (Blue)** | **`br-lan`** (`eth0.960`, `VLAN 960`) | **`192.168.5.1/24`** + DHCPv4 server (`192.168.5.100–249`, `12h` lease). |
+
+1. Open **[docs/wan_config_port2.md](docs/wan_config_port2.md)** and copy the one-step script block.
+2. Paste it into the JRDU4311 OpenWrt root shell (**SSH** or **UART `38400 8N1`**) and press **Enter** — it verifies hardware identity, backs up current configs, applies `VLAN 8` / `VLAN 960` + DHCP + NAT firewall rules safely, commits to flash, and reloads services automatically.
+3. Plug your upstream router/modem into **Yellow Port 2** (not using `192.168.5.x`), set your PC to **DHCP**, and open **`http://192.168.5.1/`**.
+
+---
+
 ## Verified Firmware Files
 
 Verified release images from `OpenWrt SNAPSHOT r0-82e2e4f` (`Linux 6.18.41`, profile `comtrend_jrdu4311-bank2`) are stored in [`firmware/downloads/`](firmware/downloads/) and checksummed in [`firmware/SHA256SUMS`](firmware/SHA256SUMS):
